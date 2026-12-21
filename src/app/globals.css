@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-950: #060b1a;
+  --color-navy-900: #0a1128;
+  --color-navy-800: #111a33;
+  --color-navy-700: #1e293b;
+  --color-brand: #3b82f6;
+  --color-brand-soft: #eff6ff;
+  --color-surface: #f4f7f8;
+  --color-ink: #0a1128;
+  --color-muted: #64748b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.025em;
+}
+
+/* ---------- Animasi ---------- */
+@theme {
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 14s ease-in-out infinite reverse;
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-dropdown: dropdown 0.2s ease-out both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -40px, 0) scale(1.08); }
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+@keyframes review-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes dropdown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, #60a5fa, #a5b4fc, #60a5fa);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal[data-dir="left"] { transform: translateX(-32px); }
+.reveal[data-dir="right"] { transform: translateX(32px); }
+.reveal[data-dir="zoom"] { transform: scale(0.94); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(EDITOR)
+  posts        Post[]
+  lessonDesign LessonDesign?
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id    String @id @default(cuid())
+  name  String @unique
+  slug  String @unique
+  posts Post[]
+}
+
+model Post {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     String
+  coverImage  String?
+  videoUrl    String?
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  views       Int       @default(0)
+  author      User      @relation(fields: [authorId], references: [id])
+  authorId    String
+  category    Category  @relation(fields: [categoryId], references: [id])
+  categoryId  String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model TrainingPackage {
+  id          String   @id @default(cuid())
+  name        String
+  tagline     String?
+  /// Harga dalam rupiah. Kosong (null) = tampil "Hubungi Kami".
+  price       Int?
+  priceUnit   String?
+  features    String[]
+  highlighted Boolean  @default(false)
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  /// Harga coret (sebelum diskon). Persentase diskon dihitung otomatis dari price.
+  originalPrice  Int?
+  /// Label kecil di header kartu, mis. "Mini Bootcamp".
+  category       String?
+  /// Lencana emas, mis. "Sertifikasi Nasional BNSP".
+  badge          String?
+  duration       String?
+  level          String?
+  startDate      DateTime?
+  deadline       DateTime?
+  instructorName  String?
+  instructorTitle String?
+  instructorPhoto String?
+  reviews     Review[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Review {
+  id        String           @id @default(cuid())
+  name      String
+  role      String?
+  content   String
+  rating    Int              @default(5)
+  photo     String?
+  published Boolean          @default(true)
+  package   TrainingPackage? @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  packageId String?
+  createdAt DateTime         @default(now())
+
+  @@index([published, createdAt])
+}
+
+// ---------- Pelatihan Computational Thinking: Lesson Design Canvas + AI Tutor ----------
+
+enum LessonDesignStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum TutorRole {
+  USER
+  ASSISTANT
+}
+
+/// Satu Canvas + riwayat belajar per peserta (user).
+model LessonDesign {
+  id            String             @id @default(cuid())
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String             @unique
+  status        LessonDesignStatus @default(IN_PROGRESS)
+  /// Tahap stepper: 0 Pendahuluan, 1 Konsep Dasar, 2 Penerapan, 3 Aksi & Evaluasi, 4 Hasil.
+  stage         Int                @default(0)
+  /// Sub-langkah aktif dalam tahap (Penerapan: 0 Canvas, 1 Identitas, 2-7 pertanyaan 1-6; Aksi: 0 Aksi, 1 Evaluasi).
+  questionIndex Int                @default(0)
+  /// Pilihan pada Lesson Design Canvas (needs, interventions, outcomes, skills, catatan).
+  canvas        Json               @default("{}")
+  /// Identitas pembelajaran + jawaban 8 pertanyaan bertahap.
+  answers       Json               @default("{}")
+  /// Dokumen rencana aksi & evaluasi (hasil AI, dapat diedit peserta).
+  plan          Json?
+  planUpdatedAt DateTime?
+  completedAt   DateTime?
+  messages      TutorMessage[]
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+}
+
+model TutorMessage {
+  id             String       @id @default(cuid())
+  lessonDesign   LessonDesign @relation(fields: [lessonDesignId], references: [id], onDelete: Cascade)
+  lessonDesignId String
+  role           TutorRole
+  content        String
+  createdAt      DateTime     @default(now())
+
+  @@index([lessonDesignId, createdAt])
+}
