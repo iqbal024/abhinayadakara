@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { teacherCategories, teachers, type TeacherCategory } from "@/config/content";
 import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { cn } from "@/lib/utils";
 import { TeacherCard } from "./teacher-card";
 
@@ -36,6 +37,7 @@ export function TeacherDirectory() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+        <SectionHeading align="center" eyebrow="Tenaga Pendidik" title="Tim Pengajar & Pakar" description="Para ahli dan tenaga pendidik yang berkompeten di bidangnya masing-masing" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((t, i) => <Reveal key={t.name} delay={(i % 3) * 90}><TeacherCard {...t} /></Reveal>)}
         </div>

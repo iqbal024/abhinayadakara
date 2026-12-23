@@ -1,7 +1,4 @@
-import {
-  BadgeCheck, Compass, Eye, Flag, Globe, GraduationCap, Handshake, Heart, ChartLine, Layers,
-  Lightbulb, Presentation, Scale, Sprout, Star, Users,
-} from "lucide-react";
+import { BadgeCheck, BookOpen, Briefcase, ChartLine, Compass, Eye, Flag, FlaskConical, Globe, GraduationCap, Handshake, Heart, Laptop, Layers, Lightbulb, Presentation, Scale, Sprout, Star, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { IconTone } from "@/components/ui/icon-box";
 
@@ -68,15 +65,16 @@ export const timeline = [
 export type Person = { name: string; role: string; bio: string; photo?: string };
 
 export const managers: Person[] = [
-  { name: "Dr. Yudha Prapantja, MPd", role: "Ketua Umum", bio: "Adalah Dosen Pendidikan Guru Sekolah Dasar Di UMJ, Pakar Manajemen Pendidikan Islam, Dan Periset Kompetensi Pedagogik Guru." },
-  { name: "Prof. Dr. Gofur Ahmad, S.T., M.M.", role: "Ketua Dewan Pembina", bio: "Adalah Guru Besar Bidang Ilmu Manajemen SDM Di FEB Universitas Muhammadiyah Jakarta (UMJ). Ia Dikenal Lewat Inovasi Human Big Data Dan Perancangan Aplikasi." },
-  { name: "Prof. Dr. Agus Suradika", role: "Dewan Pembina", bio: "Adalah Seorang Akademisi Senior, Tokoh Organisasi Islam, Dan Guru Besar Ilmu Pendidikan Di Universitas Muhammadiyah Jakarta (UMJ)" },
-  { name: "Prof. Dr. Herwina Bahar, M.A.", role: "Dewan Pembina", bio: "Adalah Salah Satu Akademisi Perempuan Terkemuka Dan Guru Besar Pertama Dari Fakultas Ilmu Pendidikan Universitas Muhammadiyah Jakarta (UMJ)." },
-  { name: "Dr. Rony Edward Utama, S.E., M.M.", role: "Ketua", bio: "Adalah Dosen FEB Univ. Muhammadiyah Jakarta, Peneliti Bidang Manajemen SDM & Operasi, Serta Penulis Buku & Jurnal Ilmiah." },
+  { name: "Dr. Yudha Prapantja, MPd", role: "Ketua Umum", bio: "Adalah Dosen Pendidikan Guru Sekolah Dasar Di UMJ, Pakar Manajemen Pendidikan Islam, Dan Periset Kompetensi Pedagogik Guru.", photo: "/images/team/yudha.png" },
+  { name: "Prof. Dr. Gofur Ahmad, S.T., M.M.", role: "Ketua Dewan Pembina", bio: "Adalah Guru Besar Bidang Ilmu Manajemen SDM Di FEB Universitas Muhammadiyah Jakarta (UMJ). Ia Dikenal Lewat Inovasi Human Big Data Dan Perancangan Aplikasi.", photo: "/images/team/gofur.png" },
+  { name: "Prof. Dr. Agus Suradika", role: "Dewan Pembina", bio: "Adalah Seorang Akademisi Senior, Tokoh Organisasi Islam, Dan Guru Besar Ilmu Pendidikan Di Universitas Muhammadiyah Jakarta (UMJ)", photo: "/images/team/agus.png" },
+  { name: "Prof. Dr. Herwina Bahar, M.A.", role: "Dewan Pembina", bio: "Adalah Salah Satu Akademisi Perempuan Terkemuka Dan Guru Besar Pertama Dari Fakultas Ilmu Pendidikan Universitas Muhammadiyah Jakarta (UMJ).", photo: "/images/team/herwina.png" },
+  { name: "Dr. Rony Edward Utama, S.E., M.M.", role: "Ketua", bio: "Adalah Dosen FEB Univ. Muhammadiyah Jakarta, Peneliti Bidang Manajemen SDM & Operasi, Serta Penulis Buku & Jurnal Ilmiah.", photo: "/images/team/rony.png" },
 ];
 
 export const featuredMentor = {
   name: "Prof. Dr. A. Gofur Ahmad",
+  photo: "/images/team/gofur.png",
   role: "Ketua Dewan Pembina",
   tags: ["Guru Besar", "UIN Jakarta", "Pendidikan Islam"],
   bio: [
@@ -91,8 +89,8 @@ export const featuredMentor = {
 };
 
 export const mentors = [
-  { name: "Prof. Dr. Agus Suradika", role: "Anggota Dewan Pembina", tags: ["Guru Besar", "UMJ", "Pendidikan"], bio: "Guru Besar di Universitas Muhammadiyah Jakarta dengan keahlian di bidang Manajemen Pendidikan. Berpengalaman luas dalam pengembangan kurikulum dan kebijakan pendidikan." },
-  { name: "Prof. Dr. Herwina Bahar", role: "Anggota Dewan Pembina", tags: ["Guru Besar", "UNJ", "Psikologi"], bio: "Guru Besar di Universitas Negeri Jakarta dengan spesialisasi Psikologi Pendidikan. Aktif dalam penelitian dan pengembangan model pembelajaran inovatif." },
+  { photo: "/images/team/agus.png", name: "Prof. Dr. Agus Suradika", role: "Anggota Dewan Pembina", tags: ["Guru Besar", "UMJ", "Pendidikan"], bio: "Guru Besar di Universitas Muhammadiyah Jakarta dengan keahlian di bidang Manajemen Pendidikan. Berpengalaman luas dalam pengembangan kurikulum dan kebijakan pendidikan." },
+  { photo: "/images/team/herwina.png", name: "Prof. Dr. Herwina Bahar", role: "Anggota Dewan Pembina", tags: ["Guru Besar", "UNJ", "Psikologi"], bio: "Guru Besar di Universitas Negeri Jakarta dengan spesialisasi Psikologi Pendidikan. Aktif dalam penelitian dan pengembangan model pembelajaran inovatif." },
 ];
 
 export const mentorDuties: FeatureItem[] = [
@@ -108,21 +106,21 @@ export type TeacherCategory = "Akademisi" | "Praktisi" | "Peneliti";
 
 export type Teacher = {
   name: string; field: string; category: TeacherCategory; institution: string;
-  education: string; highlight: string; bio: string; tags: string[];
+  education: string; highlight: string; icon: LucideIcon; bio: string; tags: string[];
 };
 
 export const teacherCategories: TeacherCategory[] = ["Akademisi", "Praktisi", "Peneliti"];
 
 export const teachers: Teacher[] = [
-  { name: "Prof. Dr. Ahmad Fauzi", field: "Pendidikan & Kurikulum", category: "Akademisi", institution: "Universitas Indonesia", education: "S3 Manajemen Pendidikan - UI", highlight: "15+ Publikasi Ilmiah", bio: "Ahli di bidang pengembangan kurikulum dan evaluasi pendidikan. Berpengalaman mengajar di berbagai perguruan tinggi selama 20 tahun.", tags: ["Kurikulum", "Evaluasi", "Manajemen"] },
-  { name: "Dr. Siti Rahayu, M.Pd", field: "Psikologi Pendidikan", category: "Akademisi", institution: "Universitas Gadjah Mada", education: "S3 Psikologi Pendidikan - UGM", highlight: "10+ Publikasi Ilmiah", bio: "Spesialis dalam psikologi perkembangan dan pembelajaran. Aktif dalam penelitian tentang metode pembelajaran inovatif.", tags: ["Psikologi", "Pembelajaran", "Perkembangan"] },
-  { name: "Dr. Bambang Wijaya", field: "Manajemen Pendidikan", category: "Praktisi", institution: "Universitas Pendidikan Indonesia", education: "S3 Manajemen Pendidikan - UPI", highlight: "Konsultan Pendidikan", bio: "Praktisi pendidikan dengan pengalaman sebagai konsultan di berbagai lembaga pendidikan nasional dan internasional.", tags: ["Manajemen", "Konsultan", "Kebijakan"] },
-  { name: "Prof. Dr. Dewi Kartika", field: "Pengembangan SDM", category: "Peneliti", institution: "Institut Teknologi Bandung", education: "S3 Pengembangan SDM - ITB", highlight: "25+ Penelitian", bio: "Peneliti senior di bidang pengembangan sumber daya manusia. Aktif dalam berbagai proyek penelitian nasional dan internasional.", tags: ["SDM", "Penelitian", "Inovasi"] },
-  { name: "Dr. Hendra Gunawan", field: "Teknologi Pendidikan", category: "Akademisi", institution: "Universitas Brawijaya", education: "S3 Teknologi Pendidikan - UB", highlight: "E-Learning Specialist", bio: "Ahli di bidang teknologi pendidikan dan e-learning. Mengembangkan berbagai platform pembelajaran digital inovatif.", tags: ["E-Learning", "Digital", "Inovasi"] },
-  { name: "Dr. Nina Herlina", field: "Penelitian & Pengembangan", category: "Peneliti", institution: "Universitas Padjadjaran", education: "S3 Penelitian Pendidikan - UNPAD", highlight: "20+ Penelitian", bio: "Peneliti di bidang pengembangan model pembelajaran. Fokus pada inovasi dan peningkatan kualitas pengajaran.", tags: ["Penelitian", "Model Pembelajaran", "Inovasi"] },
-  { name: "Dr. Rudi Santoso", field: "Konsultan Pendidikan", category: "Praktisi", institution: "Konsultan Pendidikan Mandiri", education: "S3 Manajemen Pendidikan - UGM", highlight: "Proyek Internasional", bio: "Praktisi pendidikan dengan pengalaman sebagai konsultan di berbagai proyek pendidikan berskala nasional dan internasional.", tags: ["Konsultan", "Internasional", "Proyek"] },
-  { name: "Dr. Mira Andini", field: "Evaluasi Pendidikan", category: "Akademisi", institution: "Universitas Negeri Malang", education: "S3 Evaluasi Pendidikan - UNM", highlight: "12+ Publikasi Ilmiah", bio: "Ahli di bidang evaluasi dan asesmen pendidikan. Mengembangkan berbagai instrumen penilaian pembelajaran yang inovatif.", tags: ["Evaluasi", "Asesmen", "Pengukuran"] },
-  { name: "Prof. Dr. Budi Hartono", field: "Kebijakan Pendidikan", category: "Peneliti", institution: "Universitas Diponegoro", education: "S3 Kebijakan Pendidikan - UNDIP", highlight: "30+ Penelitian", bio: "Peneliti senior di bidang kebijakan pendidikan. Aktif dalam perumusan pendidikan di tingkat nasional.", tags: ["Kebijakan", "Analisis", "Regulasi"] },
+  { name: "Prof. Dr. Ahmad Fauzi", field: "Pendidikan & Kurikulum", category: "Akademisi", institution: "Universitas Indonesia", education: "S3 Manajemen Pendidikan - UI", highlight: "15+ Publikasi Ilmiah", icon: BookOpen, bio: "Ahli di bidang pengembangan kurikulum dan evaluasi pendidikan. Berpengalaman mengajar di berbagai perguruan tinggi selama 20 tahun.", tags: ["Kurikulum", "Evaluasi", "Manajemen"] },
+  { name: "Dr. Siti Rahayu, M.Pd", field: "Psikologi Pendidikan", category: "Akademisi", institution: "Universitas Gadjah Mada", education: "S3 Psikologi Pendidikan - UGM", highlight: "10+ Publikasi Ilmiah", icon: BookOpen, bio: "Spesialis dalam psikologi perkembangan dan pembelajaran. Aktif dalam penelitian tentang metode pembelajaran inovatif.", tags: ["Psikologi", "Pembelajaran", "Perkembangan"] },
+  { name: "Dr. Bambang Wijaya", field: "Manajemen Pendidikan", category: "Praktisi", institution: "Universitas Pendidikan Indonesia", education: "S3 Manajemen Pendidikan - UPI", highlight: "Konsultan Pendidikan", icon: Briefcase, bio: "Praktisi pendidikan dengan pengalaman sebagai konsultan di berbagai lembaga pendidikan nasional dan internasional.", tags: ["Manajemen", "Konsultan", "Kebijakan"] },
+  { name: "Prof. Dr. Dewi Kartika", field: "Pengembangan SDM", category: "Peneliti", institution: "Institut Teknologi Bandung", education: "S3 Pengembangan SDM - ITB", highlight: "25+ Penelitian", icon: FlaskConical, bio: "Peneliti senior di bidang pengembangan sumber daya manusia. Aktif dalam berbagai proyek penelitian nasional dan internasional.", tags: ["SDM", "Penelitian", "Inovasi"] },
+  { name: "Dr. Hendra Gunawan", field: "Teknologi Pendidikan", category: "Akademisi", institution: "Universitas Brawijaya", education: "S3 Teknologi Pendidikan - UB", highlight: "E-Learning Specialist", icon: Laptop, bio: "Ahli di bidang teknologi pendidikan dan e-learning. Mengembangkan berbagai platform pembelajaran digital inovatif.", tags: ["E-Learning", "Digital", "Inovasi"] },
+  { name: "Dr. Nina Herlina", field: "Penelitian & Pengembangan", category: "Peneliti", institution: "Universitas Padjadjaran", education: "S3 Penelitian Pendidikan - UNPAD", highlight: "20+ Penelitian", icon: FlaskConical, bio: "Peneliti di bidang pengembangan model pembelajaran. Fokus pada inovasi dan peningkatan kualitas pengajaran.", tags: ["Penelitian", "Model Pembelajaran", "Inovasi"] },
+  { name: "Dr. Rudi Santoso", field: "Konsultan Pendidikan", category: "Praktisi", institution: "Konsultan Pendidikan Mandiri", education: "S3 Manajemen Pendidikan - UGM", highlight: "Proyek Internasional", icon: Globe, bio: "Praktisi pendidikan dengan pengalaman sebagai konsultan di berbagai proyek pendidikan berskala nasional dan internasional.", tags: ["Konsultan", "Internasional", "Proyek"] },
+  { name: "Dr. Mira Andini", field: "Evaluasi Pendidikan", category: "Akademisi", institution: "Universitas Negeri Malang", education: "S3 Evaluasi Pendidikan - UNM", highlight: "12+ Publikasi Ilmiah", icon: BookOpen, bio: "Ahli di bidang evaluasi dan asesmen pendidikan. Mengembangkan berbagai instrumen penilaian pembelajaran yang inovatif.", tags: ["Evaluasi", "Asesmen", "Pengukuran"] },
+  { name: "Prof. Dr. Budi Hartono", field: "Kebijakan Pendidikan", category: "Peneliti", institution: "Universitas Diponegoro", education: "S3 Kebijakan Pendidikan - UNDIP", highlight: "30+ Penelitian", icon: FlaskConical, bio: "Peneliti senior di bidang kebijakan pendidikan. Aktif dalam perumusan pendidikan di tingkat nasional.", tags: ["Kebijakan", "Analisis", "Regulasi"] },
 ];
 
 export const trainings: FeatureItem[] = [

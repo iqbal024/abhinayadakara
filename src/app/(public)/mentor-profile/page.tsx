@@ -20,7 +20,7 @@ export default function MentorProfilePage() {
 
         <Reveal direction="zoom"><article className="grid overflow-hidden rounded-2xl border border-slate-100 bg-surface md:grid-cols-[2fr_3fr]">
           <div className="flex items-center justify-center bg-navy-900 p-10">
-            <Avatar name={featuredMentor.name} size="xl" className="size-40 text-5xl ring-4 ring-white" />
+            <Avatar name={featuredMentor.name} src={featuredMentor.photo} size="xl" className="size-40 text-5xl ring-4 ring-white" />
           </div>
           <div className="p-8">
             <h3 className="text-2xl font-bold">{featuredMentor.name}</h3>
@@ -46,7 +46,7 @@ export default function MentorProfilePage() {
           {mentors.map((m, i) => (
             <Reveal key={m.name} delay={i * 120}>
             <article className="flex gap-5 rounded-2xl border border-slate-100 bg-surface p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <Avatar name={m.name} size="lg" className="shrink-0" />
+              <Avatar name={m.name} src={m.photo} size="lg" className="shrink-0" />
               <div>
                 <h3 className="text-base font-bold">{m.name}</h3>
                 <p className="mb-2 text-xs font-medium text-brand">{m.role}</p>
