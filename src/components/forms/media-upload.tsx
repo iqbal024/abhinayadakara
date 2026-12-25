@@ -12,11 +12,17 @@ type MediaUploadProps = {
   label: string;
   defaultValue?: string | null;
   error?: string;
+  /** Dipanggil setiap URL berubah (upload / hapus), mis. untuk pratinjau langsung. */
+  onChange?: (url: string) => void;
 };
 
-export function MediaUpload({ name, kind, label, defaultValue, error }: MediaUploadProps) {
+export function MediaUpload({ name, kind, label, defaultValue, error, onChange }: MediaUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [url, setUrl] = useState(defaultValue ?? "");
+  const [url, setUrlState] = useState(defaultValue ?? "");
+  const setUrl = (next: string) => {
+    setUrlState(next);
+    onChange?.(next);
+  };
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const rule = uploadRules[kind];

@@ -49,17 +49,33 @@ Setelah update, jalankan `npm run db:push` untuk membuat tabel `Media` dan kolom
 > Vercel membatasi body request fungsi serverless sebesar 4,5 MB, jadi video di atas itu gagal diunggah di Vercel.
 > Di server sendiri (VPS/Docker) batas 10 MB berjalan penuh. Untuk Vercel, pindahkan penyimpanan ke Vercel Blob / S3.
 
-## Pelatihan CT: Lesson Design Canvas + AI Tutor
+## Pelatihan CT: Rancang Pembelajaran + AI Tutor
 
-Menu dashboard **Pelatihan CT** (`/dashboard/lesson-design`). Saat ini satu alur untuk semua user yang login; tiap user punya Canvas, jawaban, riwayat chat, dan dokumen rencana sendiri.
+Menu dashboard **Pelatihan CT** (`/dashboard/lesson-design`). Saat ini satu alur untuk semua user yang login; tiap user punya jawaban, riwayat chat, dan dokumen rencana sendiri.
 
-Alur: Pendahuluan → Konsep Dasar (4 pilar CT) → Penerapan (Lesson Design Canvas, identitas, pertanyaan 1–6) → Aksi & Evaluasi (pertanyaan 7–8 + chat AI Tutor) → dokumen rencana (edit, simpan, unduh PDF via cetak browser, selesaikan pelatihan).
+Alur: Pendahuluan → Konsep Dasar (4 pilar CT, alur atas ke bawah) → Penerapan (identitas + pertanyaan 1–6 dalam satu halaman, digulir ke bawah) → Aksi & Evaluasi (pertanyaan 7–8 + chat AI Tutor) → dokumen rencana (edit, simpan, unduh PDF via cetak browser, selesaikan pelatihan).
 
 - Konten teks/pertanyaan: `src/config/lesson-design.ts`.
 - Prompt & format dokumen: `src/lib/lesson-design.ts`.
 - Panggilan AI (server-side, key tidak pernah ke browser): `src/lib/ai.ts`, diatur lewat `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL`.
 - Server actions: `src/actions/lesson-design.ts`. Progres tersimpan otomatis (debounce 1,2 detik) dan dilanjutkan dari posisi terakhir.
+- Kolom `LessonDesign.canvas` tetap ada untuk data lama, tetapi Canvas tidak lagi ditampilkan.
 - Tabel baru: `LessonDesign`, `TutorMessage`. Jalankan `npm run db:push` setelah update.
+
+## Etalase pelatihan & halaman detail
+
+- Hero beranda menampilkan maks 5 paket terbit (yang "Terpopuler" lebih dulu), berganti otomatis. Klik kartu → `/training/[id]`.
+- Halaman detail memakai field paket + **Deskripsi Lengkap** (field baru di form paket).
+
+## Sertifikat & verifikasi QR
+
+- Dashboard → **Sertifikat** (`/dashboard/certificates`): buat satu atau banyak penerima (tempel `Nama ; NIP ; Predikat` per baris, atau 3 kolom dari Excel), pratinjau langsung, terbitkan, cetak/PDF (A4 landscape), cabut, pulihkan.
+- Saat diterbitkan, sertifikat mendapat nomor urut tahunan `0001/ADI-SERT/XII/2026` dan QR berisi `NEXT_PUBLIC_SITE_URL/verify/<kode>`.
+- Publik: `/verify` (pindai QR via kamera, unggah foto QR, atau cek manual nomor + nama) dan `/verify/<kode>` (status Terverifikasi / Dicabut / Tidak ditemukan, NIP disamarkan, bisa unduh PDF).
+- Nilai bawaan (penanda tangan, kode nomor, predikat): `src/config/certificate.ts`.
+- **Wajib** set `NEXT_PUBLIC_SITE_URL` ke domain produksi sebelum menerbitkan, agar QR mengarah ke domain yang benar.
+- Kamera butuh HTTPS (atau `localhost`).
+- Tabel/kolom baru: `Certificate`, `TrainingPackage.description`. Jalankan `npm run db:push`.
 
 ## Deploy ke Vercel
 

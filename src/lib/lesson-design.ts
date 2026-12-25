@@ -141,12 +141,13 @@ const NOT_FILLED = "(belum diisi)";
 /** Ringkasan seluruh jawaban peserta untuk konteks AI. */
 export function buildParticipantContext(canvas: CanvasState, answers: AnswersState) {
   const id = answers.identity;
+  // Canvas tidak lagi diisi di UI; tetap disertakan bila ada data lama.
+  const hasCanvas = CANVAS_COLUMNS.some((c) => canvas[c.key].selected.length || canvas[c.key].note.trim());
   const lines = [
     "IDENTITAS",
     ...IDENTITY_FIELDS.map((f) => `- ${f.label}: ${id[f.key] || NOT_FILLED}`),
-    "",
-    "LESSON DESIGN CANVAS",
-    ...CANVAS_COLUMNS.map((c) => {
+    ...(hasCanvas ? ["", "LESSON DESIGN CANVAS"] : []),
+    ...(hasCanvas ? CANVAS_COLUMNS : []).map((c) => {
       const items = canvas[c.key].selected;
       const sel = c.maxSelect ? items.map((s, i) => `(prioritas ${i + 1}) ${s}`).join("; ") : items.join("; ");
       return `- ${c.title}: ${sel || NOT_FILLED}${canvas[c.key].note ? ` | ${c.noteLabel}: ${canvas[c.key].note}` : ""}`;
@@ -160,7 +161,7 @@ export function buildParticipantContext(canvas: CanvasState, answers: AnswersSta
 
 export function tutorSystemPrompt(context: string) {
   return `Anda adalah "AI Tutor", fasilitator pelatihan Computational Thinking (CT) untuk guru dan tenaga kependidikan di Indonesia.
-Tugas Anda: membimbing peserta menyusun RENCANA AKSI dan RENCANA EVALUASI pembelajaran berbasis CT (Decomposition, Pattern Recognition, Abstraction, Algorithm) dan Lesson Design Canvas.
+Tugas Anda: membimbing peserta menyusun RENCANA AKSI dan RENCANA EVALUASI pembelajaran berbasis CT (Decomposition, Pattern Recognition, Abstraction, Algorithm).
 
 KARAKTER
 - Bahasa Indonesia yang ramah, hangat, dan profesional. Sapa peserta dengan "Bapak/Ibu" atau "Anda".
@@ -180,7 +181,7 @@ ALUR DISKUSI (urut, lewati yang sudah jelas dari konteks)
 a. Materi dan tujuan yang akan diterapkan dengan CT.
 b. Pengelompokan dan aktivitas pembuka.
 c. Urutan langkah kegiatan (algoritma pembelajaran) beserta aktivitas guru dan siswa.
-d. Media/tools (kaitkan dengan intervensi di Canvas).
+d. Media/tools yang akan dipakai.
 e. Indikator keberhasilan dan metode evaluasi.
 f. Rencana perbaikan jika hasil belum tercapai.
 Jika poin a–f sudah cukup lengkap, sampaikan bahwa rencana sudah siap dan sarankan peserta menekan tombol "Susun Dokumen Rencana".

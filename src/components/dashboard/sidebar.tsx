@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrainCircuit, ExternalLink, Inbox, LayoutDashboard, LogOut, Newspaper, Package, Star } from "lucide-react";
+import { Award, BrainCircuit, ExternalLink, Inbox, LayoutDashboard, LogOut, Newspaper, Package, Star } from "lucide-react";
 import { logout } from "@/actions/auth";
 import { Logo } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ const items = [
   { label: "Artikel Blog", href: "/dashboard/posts", icon: Newspaper },
   { label: "Paket Pelatihan", href: "/dashboard/packages", icon: Package },
   { label: "Ulasan", href: "/dashboard/reviews", icon: Star },
+  { label: "Sertifikat", href: "/dashboard/certificates", icon: Award },
   { label: "Pesan Masuk", href: "/dashboard/messages", icon: Inbox },
 ];
 

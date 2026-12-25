@@ -38,7 +38,7 @@ export default async function DashboardPage() {
         <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-purple-500"><BrainCircuit className="size-6" /></span>
         <div className="flex-1">
           <p className="font-bold">Pelatihan Computational Thinking</p>
-          <p className="text-sm text-slate-300">Lesson Design Canvas + AI Tutor · {trainingLabel}</p>
+          <p className="text-sm text-slate-300">Rancang pembelajaran + AI Tutor · {trainingLabel}</p>
         </div>
         <ArrowRight className="size-5" />
       </Link>

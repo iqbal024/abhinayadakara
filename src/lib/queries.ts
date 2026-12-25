@@ -25,6 +25,36 @@ export function getPublishedPosts({ category, take }: { category?: string; take?
   });
 }
 
+/** Daftar blog dengan filter kategori, pencarian, dan halaman. */
+export async function getBlogPosts({ category, q, page = 1, pageSize = 9 }: { category?: string; q?: string; page?: number; pageSize?: number }) {
+  const where: Prisma.PostWhereInput = {
+    ...publishedOnly,
+    ...(category ? { category: { slug: category } } : {}),
+    ...(q
+      ? {
+          OR: [
+            { title: { contains: q, mode: "insensitive" } },
+            { excerpt: { contains: q, mode: "insensitive" } },
+          ],
+        }
+      : {}),
+  };
+  const [posts, total] = await Promise.all([
+    prisma.post.findMany({ where, select: summarySelect, orderBy: { publishedAt: "desc" }, skip: (page - 1) * pageSize, take: pageSize }),
+    prisma.post.count({ where }),
+  ]);
+  return { posts, total, pages: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+export function getRelatedPosts(categoryId: string, excludeId: string, take = 3) {
+  return prisma.post.findMany({
+    where: { ...publishedOnly, categoryId, id: { not: excludeId } },
+    select: summarySelect,
+    orderBy: { publishedAt: "desc" },
+    take,
+  });
+}
+
 export function getPopularPosts(take = 5) {
   return prisma.post.findMany({ where: publishedOnly, select: summarySelect, orderBy: { views: "desc" }, take });
 }
@@ -48,6 +78,23 @@ export function getPublishedPackages() {
     where: { published: true },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     include: { reviews: { where: { published: true }, select: { rating: true } } },
+  });
+}
+
+/** Paket unggulan untuk etalase beranda: yang ditandai "Terpopuler" lebih dulu. */
+export function getFeaturedPackages(take = 5) {
+  return prisma.trainingPackage.findMany({
+    where: { published: true },
+    orderBy: [{ highlighted: "desc" }, { sortOrder: "asc" }, { createdAt: "asc" }],
+    take,
+    include: { reviews: { where: { published: true }, select: { rating: true } } },
+  });
+}
+
+export function getPublishedPackage(id: string) {
+  return prisma.trainingPackage.findFirst({
+    where: { id, published: true },
+    include: { reviews: { where: { published: true }, orderBy: { createdAt: "desc" } } },
   });
 }
 

@@ -11,6 +11,7 @@ function parsePackage(formData: FormData) {
   return packageSchema.safeParse({
     name: formData.get("name"),
     tagline: formData.get("tagline") ?? "",
+    description: formData.get("description") ?? "",
     price: formData.get("price") ?? "",
     priceUnit: formData.get("priceUnit") ?? "",
     features: formData.get("features") ?? "",
@@ -34,6 +35,7 @@ function toData(d: NonNullable<ReturnType<typeof parsePackage>["data"]>) {
   return {
     name: d.name,
     tagline: d.tagline || null,
+    description: d.description || null,
     price: d.price === "" ? null : Number(d.price),
     priceUnit: d.priceUnit || null,
     features: d.features.split("\n").map((f) => f.trim()).filter(Boolean).slice(0, 12),
@@ -54,7 +56,8 @@ function toData(d: NonNullable<ReturnType<typeof parsePackage>["data"]>) {
 }
 
 function revalidatePackages() {
-  revalidatePath("/training");
+  revalidatePath("/");
+  revalidatePath("/training", "layout");
   revalidatePath("/dashboard/packages");
   revalidatePath("/dashboard/reviews");
 }

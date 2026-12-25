@@ -45,6 +45,7 @@ const dateField = (label: string) =>
 export const packageSchema = z.object({
   name: z.string().trim().min(3, "Nama paket minimal 3 karakter").max(80, "Nama paket maksimal 80 karakter"),
   tagline: z.string().trim().max(140, "Deskripsi singkat maksimal 140 karakter"),
+  description: z.string().trim().max(5000, "Deskripsi lengkap maksimal 5000 karakter"),
   price: intField("Harga"),
   priceUnit: z.string().trim().max(30, "Satuan maksimal 30 karakter"),
   features: z.string().trim().min(3, "Isi minimal satu fasilitas"),
@@ -71,4 +72,37 @@ export const reviewSchema = z.object({
   photo: mediaUrl("Foto"),
   packageId: z.string().trim(),
   published: z.boolean(),
+});
+
+/** Wajib tanggal format YYYY-MM-DD. */
+const requiredDate = (label: string) =>
+  z
+    .string()
+    .trim()
+    .refine((v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)), `${label} wajib diisi`);
+
+/** Field pelatihan yang sama untuk sertifikat tunggal maupun massal. */
+export const certificateTrainingSchema = z.object({
+  packageId: z.string().trim(),
+  role: z.string().trim().min(2, "Peran wajib diisi").max(40, "Peran maksimal 40 karakter"),
+  trainingTitle: z.string().trim().min(5, "Judul pelatihan minimal 5 karakter").max(160, "Judul pelatihan maksimal 160 karakter"),
+  trainingSubtitle: z.string().trim().max(160, "Subjudul maksimal 160 karakter"),
+  organizer: z.string().trim().min(3, "Penyelenggara wajib diisi").max(120, "Penyelenggara maksimal 120 karakter"),
+  location: z.string().trim().max(80, "Lokasi maksimal 80 karakter"),
+  startDate: requiredDate("Tanggal mulai"),
+  endDate: dateField("Tanggal selesai"),
+  signerName: z.string().trim().min(3, "Nama penanda tangan wajib diisi").max(80, "Nama maksimal 80 karakter"),
+  signerTitle: z.string().trim().min(3, "Jabatan penanda tangan wajib diisi").max(120, "Jabatan maksimal 120 karakter"),
+  signatureImage: mediaUrl("Tanda tangan"),
+});
+
+export const certificateRecipientSchema = z.object({
+  recipientName: z.string().trim().min(3, "Nama penerima minimal 3 karakter").max(100, "Nama maksimal 100 karakter"),
+  nip: z.string().trim().max(30, "NIP maksimal 30 karakter"),
+  predicate: z.string().trim().max(40, "Predikat maksimal 40 karakter"),
+});
+
+export const verifyLookupSchema = z.object({
+  number: z.string().trim().min(5, "Nomor sertifikat wajib diisi").max(60),
+  name: z.string().trim().min(3, "Nama penerima minimal 3 karakter").max(100),
 });

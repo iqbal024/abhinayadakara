@@ -1,4 +1,4 @@
-import { Blocks, BrainCircuit, Filter, GitBranch, ListOrdered, Puzzle, Target, Waypoints } from "lucide-react";
+import { ArrowDown, Blocks, BrainCircuit, CheckCircle2, Filter, GitBranch, ListOrdered, Puzzle, Target, Waypoints } from "lucide-react";
 import { CT_INTRO, CT_PILLARS, LEARNING_OBJECTIVES } from "@/config/lesson-design";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ export function StageIntro() {
       <section className="rounded-2xl bg-white p-6 shadow-sm">
         <h3 className="mb-4 flex items-center gap-2 font-bold"><GitBranch className="size-5 text-emerald-500" />Alur Pelatihan</h3>
         <ol className="flex flex-wrap items-center gap-2 text-xs font-medium">
-          {["Lihat gambaran materi", "Pelajari 4 pilar CT", "Pelajari Lesson Design Canvas", "Jawab pertanyaan bertahap", "Diskusi dengan AI Tutor", "Susun rencana aksi", "Evaluasi & simpan hasil", "Selesaikan pelatihan"].map((s, i, arr) => (
+          {["Lihat gambaran materi", "Pelajari 4 pilar CT", "Jawab pertanyaan penerapan", "Diskusi dengan AI Tutor", "Susun rencana aksi", "Evaluasi & simpan hasil", "Selesaikan pelatihan"].map((s, i, arr) => (
             <li key={s} className="flex items-center gap-2">
               <span className="rounded-full bg-brand-soft px-3 py-1.5 text-brand">{s}</span>
               {i < arr.length - 1 && <span className="text-slate-300">→</span>}
@@ -65,35 +65,61 @@ export function StageIntro() {
   );
 }
 
-/** Tahap 2: empat pilar CT. */
+/** Tahap 2: empat pilar CT sebagai alur berurutan dari atas ke bawah. */
 export function StageConcepts() {
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl bg-white p-6 shadow-sm">
-        <h2 className="flex items-center gap-2 text-lg font-bold"><Blocks className="size-5 text-brand" />Empat Pilar Computational Thinking</h2>
-        <p className="mt-1 text-sm text-muted">Keempat pilar dipakai bersama. Anda akan menerapkannya satu per satu pada rancangan pembelajaran Anda.</p>
+    <div className="mx-auto max-w-3xl">
+      <div className="mb-10 text-center">
+        <p className="mb-2 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand"><Blocks className="size-4" />Konsep Dasar</p>
+        <h2 className="text-2xl font-extrabold md:text-3xl">Empat Pilar Computational Thinking</h2>
+        <p className="mx-auto mt-2 max-w-xl text-sm text-muted">Ikuti alurnya dari atas ke bawah: setiap pilar menyiapkan pilar berikutnya, sampai masalah belajar siap diselesaikan.</p>
       </div>
-      <div className="grid gap-5 md:grid-cols-2">
+
+      <ol>
         {CT_PILLARS.map((p, i) => {
           const Icon = pillarIcons[p.key];
           const tone = toneClasses[p.color];
+          const next = CT_PILLARS[i + 1];
           return (
-            <article key={p.key} className="group rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-              <div className="mb-4 flex items-center gap-3">
-                <span className={cn("flex size-12 items-center justify-center rounded-xl", tone.soft)}><Icon className="size-6" /></span>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Pilar {i + 1} · {p.subtitle}</p>
-                  <h3 className="text-lg font-bold">{p.title}</h3>
+            <li key={p.key}>
+              <article className="animate-fade-up relative overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-100" style={{ animationDelay: `${i * 120}ms` }}>
+                <div className={cn("absolute inset-y-0 left-0 w-1.5", tone.solid)} />
+                <div className="grid gap-5 p-6 pl-8 sm:grid-cols-[auto_minmax(0,1fr)]">
+                  <div className="flex items-center gap-4 sm:flex-col sm:items-center sm:gap-2">
+                    <span className={cn("flex size-14 items-center justify-center rounded-2xl", tone.soft)}><Icon className="size-7" /></span>
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-muted">Pilar {i + 1}</span>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{p.subtitle}</p>
+                    <h3 className="text-xl font-extrabold">{p.title}</h3>
+                    <p className="mt-1 text-sm text-slate-700">{p.summary}</p>
+                    <div className={cn("mt-4 rounded-xl border border-dashed p-4", tone.border)}>
+                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted">Contoh di kelas</p>
+                      <p className="text-sm text-slate-700">{p.example}</p>
+                    </div>
+                  </div>
                 </div>
+              </article>
+
+              {/* Panah ke pilar berikutnya / ke hasil akhir */}
+              <div className="flex flex-col items-center py-2" aria-hidden>
+                <span className={cn("h-6 w-0.5 bg-gradient-to-b", next ? "from-slate-200 to-slate-300" : "from-slate-200 to-emerald-300")} />
+                <span className={cn("flex size-10 animate-bounce items-center justify-center rounded-full text-white shadow-md [animation-duration:2s]", next ? toneClasses[next.color].solid : "bg-emerald-500")}>
+                  <ArrowDown className="size-5" />
+                </span>
+                <span className={cn("h-6 w-0.5 bg-gradient-to-b", next ? "from-slate-300 to-slate-200" : "from-emerald-300 to-emerald-200")} />
               </div>
-              <p className="text-sm text-slate-700">{p.summary}</p>
-              <div className={cn("mt-4 rounded-xl border border-dashed p-4", tone.border)}>
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted">Contoh di kelas</p>
-                <p className="text-sm text-slate-700">{p.example}</p>
-              </div>
-            </article>
+            </li>
           );
         })}
+      </ol>
+
+      <div className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 p-6 text-white shadow-md">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/20"><CheckCircle2 className="size-6" /></span>
+        <div>
+          <p className="font-extrabold">Solusi pembelajaran yang sistematis</p>
+          <p className="text-sm text-emerald-50">Masalah dipecah, polanya dikenali, intinya dipilih, lalu langkahnya disusun. Selanjutnya Anda menerapkannya pada kelas Anda.</p>
+        </div>
       </div>
     </div>
   );

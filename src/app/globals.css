@@ -12,6 +12,7 @@
   --color-muted: #64748b;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -85,4 +86,10 @@ h1, h2, h3 {
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* Garis pindai QR (halaman verifikasi sertifikat) */
+@keyframes scanline {
+  0%, 100% { top: 18%; opacity: 0.4; }
+  50% { top: 82%; opacity: 1; }
 }

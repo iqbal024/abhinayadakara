@@ -41,7 +41,14 @@ export const navItems: NavItem[] = [
   },
   { label: "Blog", href: "/blog" },
   { label: "Galeri", href: "/gallery" },
-  { label: "Pelatihan", href: "/training" },
+  {
+    label: "Pelatihan",
+    href: "/training",
+    children: [
+      { label: "Program Pelatihan", href: "/training" },
+      { label: "Verifikasi Sertifikat", href: "/verify" },
+    ],
+  },
   { label: "Jurnal", href: "/journal" },
 ];
 
@@ -59,6 +66,7 @@ export const footerLinks = [
     title: "Program",
     links: [
       { label: "Pelatihan", href: "/training" },
+      { label: "Verifikasi Sertifikat", href: "/verify" },
       { label: "Jurnal", href: "/journal" },
       { label: "Blog", href: "/blog" },
       { label: "Galeri", href: "/gallery" },

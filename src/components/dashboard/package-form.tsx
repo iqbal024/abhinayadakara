@@ -17,6 +17,7 @@ type PackageFormProps = {
     id: string;
     name: string;
     tagline: string | null;
+    description?: string | null;
     price: number | null;
     priceUnit: string | null;
     features: string[];
@@ -48,6 +49,9 @@ export function PackageForm({ pkg }: PackageFormProps) {
       </FormField>
       <FormField label="Deskripsi Singkat" error={err("tagline")}>
         <Input name="tagline" defaultValue={pkg?.tagline ?? ""} maxLength={140} placeholder="Contoh: Cocok untuk individu" />
+      </FormField>
+      <FormField label="Deskripsi Lengkap (halaman detail)" error={err("description")}>
+        <Textarea name="description" rows={6} maxLength={5000} defaultValue={pkg?.description ?? ""} placeholder={"Jelaskan tujuan, materi, sasaran peserta, dan output pelatihan.\nBaris kosong = paragraf baru."} />
       </FormField>
       <div className="grid gap-4 sm:grid-cols-3">
         <FormField label="Harga (Rp)" error={err("price")}>

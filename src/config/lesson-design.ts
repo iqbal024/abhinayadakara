@@ -6,7 +6,7 @@
 export const STAGES = [
   { key: "intro", label: "Pendahuluan", short: "Gambaran materi" },
   { key: "concepts", label: "Konsep Dasar", short: "4 pilar CT" },
-  { key: "apply", label: "Penerapan", short: "Lesson Design Canvas" },
+  { key: "apply", label: "Penerapan", short: "Pertanyaan 1–6" },
   { key: "action", label: "Aksi & Evaluasi", short: "Diskusi AI Tutor" },
 ] as const;
 
@@ -16,7 +16,7 @@ export const RESULT_STAGE = STAGES.length;
 export const LEARNING_OBJECTIVES = [
   "Memahami pengertian dan empat pilar Computational Thinking (CT).",
   "Mengaitkan CT dengan masalah belajar nyata di kelas.",
-  "Menggunakan Lesson Design Canvas untuk merancang intervensi pembelajaran.",
+  "Menerapkan CT untuk merancang intervensi pembelajaran di kelas.",
   "Menyusun rencana aksi dan rencana evaluasi bersama AI Tutor.",
 ];
 

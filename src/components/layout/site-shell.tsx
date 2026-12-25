@@ -7,12 +7,16 @@ import { TopBar } from "./top-bar";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <TopBar />
-      <Navbar />
+      <div className="contents print:hidden">
+        <TopBar />
+        <Navbar />
+      </div>
       <main>{children}</main>
-      <CtaSection />
-      <Footer />
-      <ScrollToTop />
+      <div className="contents print:hidden">
+        <CtaSection />
+        <Footer />
+        <ScrollToTop />
+      </div>
     </>
   );
 }

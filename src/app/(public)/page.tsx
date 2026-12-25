@@ -11,12 +11,36 @@ import { PersonCard } from "@/components/cards/person-card";
 import { PostCard } from "@/components/blog/post-card";
 import { aboutChecklist, aboutHighlights, managers, stats, whyChooseUs } from "@/config/content";
 import { siteConfig } from "@/config/site";
-import { getPublishedPosts, safe } from "@/lib/queries";
+import { FeaturedTrainings, type FeaturedTraining } from "@/components/sections/featured-trainings";
+import { averageRating, discountPercent, packageHref } from "@/lib/package-format";
+import { getFeaturedPackages, getPublishedPosts, safe } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const posts = await safe(getPublishedPosts({ take: 4 }), []);
+  const [posts, packages] = await Promise.all([safe(getPublishedPosts({ take: 4 }), []), safe(getFeaturedPackages(5), [])]);
+  const featured: FeaturedTraining[] = packages.map((p) => ({
+    id: p.id,
+    href: packageHref(p.id),
+    name: p.name,
+    tagline: p.tagline,
+    category: p.category,
+    badge: p.badge,
+    price: p.price,
+    originalPrice: p.originalPrice,
+    priceUnit: p.priceUnit,
+    discount: discountPercent(p.price, p.originalPrice),
+    duration: p.duration,
+    level: p.level,
+    startDate: p.startDate?.toISOString() ?? null,
+    features: p.features.slice(0, 3),
+    instructorName: p.instructorName,
+    instructorTitle: p.instructorTitle,
+    instructorPhoto: p.instructorPhoto,
+    rating: averageRating(p.reviews),
+    reviewCount: p.reviews.length,
+    highlighted: p.highlighted,
+  }));
 
   return (
     <>
@@ -25,31 +49,34 @@ export default async function HomePage() {
         <div className="animate-float absolute -right-24 top-10 size-[28rem] rounded-full bg-blue-500/25 blur-3xl" />
         <div className="animate-float-slow absolute bottom-0 left-1/4 size-80 rounded-full bg-indigo-500/20 blur-3xl" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-        <Container className="relative">
-          <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-200">
-            <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-            Lembaga Pendidikan &amp; Pelatihan
-          </span>
-          <h1 className="animate-fade-up mt-6 text-5xl font-extrabold leading-[1.05] [animation-delay:120ms] md:text-7xl">
-            Yayasan
-            <br />
-            <span className="text-shimmer animate-shimmer">Abhinaya Dakara</span>
-            <br />
-            <span className="text-slate-400">Indonesia</span>
-          </h1>
-          <p className="animate-fade-up mt-6 max-w-md text-base text-slate-300 [animation-delay:260ms]">{siteConfig.description}</p>
-          <div className="animate-fade-up mt-8 flex flex-wrap gap-3 [animation-delay:380ms]">
-            <Button asChild variant="light" size="lg"><Link href="/contact">Hubungi Kami <ArrowRight className="size-4" /></Link></Button>
-            <Button asChild variant="outline" size="lg"><Link href="/about"><Play className="size-4" />Tentang Kami</Link></Button>
+        <Container className="relative grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:gap-20">
+          <div>
+            <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-200">
+              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+              Lembaga Pendidikan &amp; Pelatihan
+            </span>
+            <h1 className="animate-fade-up mt-6 text-5xl font-extrabold leading-[1.05] [animation-delay:120ms] md:text-7xl lg:text-6xl xl:text-7xl">
+              Yayasan
+              <br />
+              <span className="text-shimmer animate-shimmer">Abhinaya Dakara</span>
+              <br />
+              <span className="text-slate-400">Indonesia</span>
+            </h1>
+            <p className="animate-fade-up mt-6 max-w-md text-base text-slate-300 [animation-delay:260ms]">{siteConfig.description}</p>
+            <div className="animate-fade-up mt-8 flex flex-wrap gap-3 [animation-delay:380ms]">
+              <Button asChild variant="light" size="lg"><Link href="/contact">Hubungi Kami <ArrowRight className="size-4" /></Link></Button>
+              <Button asChild variant="outline" size="lg"><Link href="/about"><Play className="size-4" />Tentang Kami</Link></Button>
+            </div>
+            <dl className="animate-fade-up mt-16 flex flex-wrap gap-10 [animation-delay:500ms]">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dd className="text-3xl font-extrabold"><CountUp value={s.value} suffix={s.suffix} /></dd>
+                  <dt className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="animate-fade-up mt-16 flex flex-wrap gap-10 [animation-delay:500ms]">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <dd className="text-3xl font-extrabold"><CountUp value={s.value} suffix={s.suffix} /></dd>
-                <dt className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
+          {featured.length > 0 && <FeaturedTrainings items={featured} />}
         </Container>
       </section>
 

@@ -4,6 +4,7 @@ import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Avatar } from "@/components/ui/avatar";
 import { Reveal } from "@/components/ui/reveal";
+import { averageRating, discountPercent, longDate, packageHref } from "@/lib/package-format";
 import { cn, formatRupiah } from "@/lib/utils";
 
 export type PackageItem = {
@@ -30,12 +31,6 @@ export type PackageItem = {
 const layout = (n: number) =>
   n === 1 ? "mx-auto max-w-sm" : n === 2 ? "mx-auto max-w-3xl md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
 
-const longDate = (d: Date) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(d);
-
-function discountPercent(price: number | null, original: number | null) {
-  if (price === null || original === null || original <= price) return 0;
-  return Math.round(((original - price) / original) * 100);
-}
 
 function Chip({ icon: Icon, children }: { icon: typeof Clock; children: React.ReactNode }) {
   return (
@@ -56,7 +51,7 @@ export function PackagesSection({ packages }: { packages: PackageItem[] }) {
       <div className={cn("relative grid items-stretch gap-7", layout(packages.length))}>
         {packages.map((p, i) => {
           const discount = discountPercent(p.price, p.originalPrice);
-          const rating = p.reviews.length ? p.reviews.reduce((s, r) => s + r.rating, 0) / p.reviews.length : null;
+          const rating = averageRating(p.reviews);
           const hasInstructor = Boolean(p.instructorName);
           const features = p.features.slice(0, 5);
           const more = p.features.length - features.length;
@@ -103,7 +98,9 @@ export function PackagesSection({ packages }: { packages: PackageItem[] }) {
 
                 {/* Body */}
                 <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
-                  <h3 className="text-xl font-extrabold leading-snug text-navy-900">{p.name}</h3>
+                  <h3 className="text-xl font-extrabold leading-snug text-navy-900">
+                    <Link href={packageHref(p.id)} className="transition-colors hover:text-brand">{p.name}</Link>
+                  </h3>
                   {p.tagline && <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{p.tagline}</p>}
 
                   {(p.duration || p.deadline || p.level) && (
@@ -176,6 +173,9 @@ export function PackagesSection({ packages }: { packages: PackageItem[] }) {
                     <span className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
                     Daftar Sekarang
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                  </Link>
+                  <Link href={packageHref(p.id)} className="mt-2.5 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-navy-900 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-amber-300">
+                    Lihat Detail Pelatihan
                   </Link>
                 </div>
               </article>
